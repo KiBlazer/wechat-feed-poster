@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 1080px;
+            height: 1920px;
+            background-color: #0b0b0c; /* 暗黑江湖 */
+            font-family: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', 'SimSun', serif;
+            color: #d1d5db;
+            padding: 75px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 极简红线切角 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+            border: 1px solid #b91c1c; /* 鲜血红线 */
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* 顶部栏 */
+        header {
+            border-bottom: 1px solid #b91c1c;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-brand {
+            font-size: 18px;
+            color: #b91c1c;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .header-title {
+            font-size: 44px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            color: #71717a;
+        }
+
+        /* 今日导言 */
+        .intro-section {
+            border-left: 2px solid #b91c1c;
+            padding-left: 20px;
+            font-size: 19px;
+            line-height: 1.8;
+            color: #a1a1aa;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* 消息列表 */
+        .content-section {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .story-card {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #27272a;
+            padding-bottom: 25px;
+        }
+
+        .story-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .story-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .story-title::before {
+            content: "/";
+            font-size: 24px;
+            margin-right: 12px;
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .story-body {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #d1d5db;
+        }
+
+        /* 底部版权与引导 */
+        footer {
+            border-top: 1px solid #b91c1c;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-info {
+            font-size: 15px;
+            color: #71717a;
+            line-height: 1.6;
+        }
+
+        .footer-brand {
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .footer-qr-placeholder {
+            width: 85px;
+            height: 85px;
+            border: 1px solid #b91c1c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            color: #b91c1c;
+            font-weight: bold;
+            background-color: #0b0b0c;
+            letter-spacing: 2px;
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <header>
+            <div class="header-brand">—— 极简冷峻武侠风 ——</div>
+            <div class="header-title">{{title}}</div>
+            <div class="header-meta">
+                <span>江湖传闻</span>
+                <span>{{date}}</span>
+                <span>主笔：古龙（AI）</span>
+            </div>
+        </header>
+
+        <div class="intro-section">
+            {{intro}}
+        </div>
+
+        <div class="content-section">
+            {{#stories}}
+            <div class="story-card">
+                <div class="story-title">{{rewritten_title}}</div>
+                <div class="story-body">
+                    {{content}}
+                </div>
+            </div>
+            {{/stories}}
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <div class="footer-brand">科技好消息 · 古龙卷</div>
+            <div>太空很冷。他的火箭比太空更冷。</div>
+            <div style="font-size: 14px; margin-top: 5px; color: #52525b;">声明：本图由古龙文风AI大模型改写，仅供武林传阅。</div>
+        </div>
+        <div class="footer-qr-placeholder">
+            解密<br>传书
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+    <!-- 引入谷歌宋体，展现民国报纸风骨 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 1080px;
+            height: 1920px;
+            background-color: #f5f2eb; /* 复古宣纸色 */
+            font-family: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', 'SimSun', serif;
+            color: #2c2c2c;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 复古双边框线 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 4px double #8c231f; /* 经典朱砂红双线 */
+            pointer-events: none;
+        }
+
+        /* 顶部报头 */
+        header {
+            text-align: center;
+            border-bottom: 4px solid #8c231f;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header-sub {
+            font-size: 18px;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            color: #8c231f;
+            font-weight: bold;
+            margin-bottom: 8px;
+            padding-left: 12px; /* 平衡字间距 */
+        }
+
+        .header-title {
+            font-size: 44px;
+            font-weight: 900;
+            color: #8c231f;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            color: #555555;
+            border-top: 1px solid #8c231f;
+            padding-top: 8px;
+            font-weight: bold;
+        }
+
+        /* 今日导言 */
+        .intro-section {
+            background-color: #ebe6d8;
+            border: 1px dashed #8c231f;
+            padding: 16px 22px;
+            font-size: 19px;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin-bottom: 25px;
+            text-align: justify;
+            text-indent: 2em;
+        }
+
+        /* 消息列表 */
+        .content-section {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .story-card {
+            margin-bottom: 25px;
+            border-bottom: 1px dashed #c5bca9;
+            padding-bottom: 20px;
+        }
+
+        .story-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .story-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #8c231f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .story-title::before {
+            content: "◆";
+            font-size: 16px;
+            margin-right: 10px;
+            color: #8c231f;
+        }
+
+        .story-body {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #2c2c2c;
+            text-align: justify;
+            text-indent: 2em;
+        }
+
+        /* 底部版权与引导 */
+        footer {
+            border-top: 2px solid #8c231f;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-info {
+            font-size: 16px;
+            color: #666666;
+            line-height: 1.5;
+        }
+
+        .footer-brand {
+            font-weight: bold;
+            color: #8c231f;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .footer-qr-placeholder {
+            width: 85px;
+            height: 85px;
+            border: 2px solid #8c231f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            color: #8c231f;
+            font-weight: bold;
+            background-color: #ffffff;
+            letter-spacing: 1px;
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <header>
+            <div class="header-sub">—— 每日科技散文报 ——</div>
+            <div class="header-title">{{title}}</div>
+            <div class="header-meta">
+                <span>第零零壹期</span>
+                <span>{{date}}</span>
+                <span>主笔：鲁迅（AI）</span>
+            </div>
+        </header>
+
+        <div class="intro-section">
+            {{intro}}
+        </div>
+
+        <div class="content-section">
+            {{#stories}}
+            <div class="story-card">
+                <div class="story-title">{{rewritten_title}}</div>
+                <div class="story-body">
+                    {{content}}
+                </div>
+            </div>
+            {{/stories}}
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <div class="footer-brand">科技好消息专栏</div>
+            <div>用理性的温热，探寻人类文明延续的药石。</div>
+            <div style="font-size: 16px; margin-top: 5px; color: #888888;">声明：本文采用鲁迅文风AI大模型重构，仅作科技趣味传播。</div>
+        </div>
+        <div class="footer-qr-placeholder">
+            扫码<br>订阅
+        </div>
+    </footer>
+
+</body>
+</html>

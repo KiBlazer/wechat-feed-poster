@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 1080px;
+            height: 1920px;
+            background-color: #121214; /* 极客黑 */
+            font-family: 'Fira Code', 'Noto Sans SC', 'Source Han Sans CN', 'Microsoft YaHei', sans-serif;
+            color: #e2e8f0;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 终端光点绿框 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid #00ff66; /* 终端亮绿色 */
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+            pointer-events: none;
+        }
+
+        /* 顶部终端栏 */
+        header {
+            border-bottom: 2px solid #00ff66;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .terminal-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .terminal-path {
+            font-family: 'Fira Code', monospace;
+            color: #00ff66;
+            font-size: 20px;
+            margin-left: 15px;
+            letter-spacing: 1px;
+        }
+
+        .header-title {
+            font-size: 44px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* 今日导言 (王小波随笔风) */
+        .intro-section {
+            background-color: #1a1a1e;
+            border-left: 5px solid #00ff66;
+            padding: 20px 25px;
+            font-size: 19px;
+            line-height: 1.7;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* 消息列表 */
+        .content-section {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .story-card {
+            margin-bottom: 25px;
+            border-bottom: 1px dashed #3f3f46;
+            padding-bottom: 20px;
+        }
+
+        .story-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .story-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00ff66;
+            margin-bottom: 12px;
+            font-family: 'Noto Sans SC', sans-serif;
+            display: flex;
+            align-items: center;
+        }
+
+        .story-title::before {
+            content: "$ cat";
+            font-family: 'Fira Code', monospace;
+            font-size: 16px;
+            margin-right: 12px;
+            color: #8c8c8c;
+            font-weight: normal;
+        }
+
+        .story-body {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #e2e8f0;
+            text-align: justify;
+        }
+
+        /* 底部版权与引导 */
+        footer {
+            border-top: 1px solid #3f3f46;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-info {
+            font-size: 15px;
+            color: #8c8c8c;
+            line-height: 1.6;
+            font-family: 'Fira Code', 'Noto Sans SC', sans-serif;
+        }
+
+        .footer-brand {
+            font-weight: bold;
+            color: #00ff66;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .footer-qr-placeholder {
+            width: 85px;
+            height: 85px;
+            border: 2px solid #00ff66;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            color: #00ff66;
+            font-weight: bold;
+            background-color: #1a1a1e;
+            letter-spacing: 1px;
+            padding: 5px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <header>
+            <div class="terminal-header">
+                <span class="terminal-dot dot-red"></span>
+                <span class="terminal-dot dot-yellow"></span>
+                <span class="terminal-dot dot-green"></span>
+                <span class="terminal-path">/dev/wangxiaobo/daily_news</span>
+            </div>
+            <div class="header-title">{{title}}</div>
+        </header>
+
+        <div class="intro-section">
+            {{intro}}
+        </div>
+
+        <div class="content-section">
+            {{#stories}}
+            <div class="story-card">
+                <div class="story-title">{{rewritten_title}}</div>
+                <div class="story-body">
+                    {{content}}
+                </div>
+            </div>
+            {{/stories}}
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <div class="footer-brand">SYS_STATUS: RUNNING [WANG_XIAOBO_MODE]</div>
+            <div>我想，这世上有趣的事本来不多，科技算得上一桩。</div>
+            <div style="font-size: 14px; margin-top: 5px; color: #555555;">DATE: {{date}} | MODEL: AGENTIC_LUXUN_V2.0</div>
+        </div>
+        <div class="footer-qr-placeholder">
+            GET<br>CODE
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+    <!-- 引入极简无衬线英文字体与中文字体 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 1080px;
+            height: 1920px;
+            background-color: #f8f9fa; /* 干净的极简浅灰白 */
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #212529;
+            padding: 70px 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部科技感细红/蓝双层渐变线条装饰 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #1a73e8 0%, #34a853 50%, #facc15 100%);
+            z-index: 100;
+        }
+
+        /* 顶部现代报头 */
+        header {
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 24px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-logo {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #1a73e8;
+            margin-bottom: 6px;
+        }
+
+        .header-title {
+            font-size: 38px;
+            font-weight: 900;
+            color: #212529;
+            letter-spacing: -0.5px;
+            line-height: 1.25;
+            margin-top: 4px;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 14px;
+            color: #6c757d;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.5px;
+        }
+
+        /* 今日导言 */
+        .intro-section {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 24px 28px;
+            font-size: 18px;
+            line-height: 1.75;
+            color: #495057;
+            margin-bottom: 30px;
+            text-align: justify;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: relative;
+        }
+
+        .intro-section::before {
+            content: "FOCUS";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background-color: #1a73e8;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 1.5px;
+        }
+
+        /* 消息列表 */
+        .content-section {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .story-card {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 26px 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .story-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .story-title {
+            font-size: 21px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .story-title::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 22px;
+            background-color: #1a73e8;
+            margin-right: 12px;
+            border-radius: 3px;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .story-body {
+            font-size: 17px;
+            line-height: 1.75;
+            color: #495057;
+            text-align: justify;
+            letter-spacing: 0.2px;
+        }
+
+        /* 底部极简版块 */
+        footer {
+            border-top: 1px solid #e9ecef;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-info {
+            font-size: 14px;
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .footer-brand {
+            font-weight: 800;
+            color: #212529;
+            font-size: 16px;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-brand span {
+            color: #1a73e8;
+            margin-left: 4px;
+        }
+
+        .footer-qr-placeholder {
+            width: 80px;
+            height: 80px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            color: #495057;
+            font-weight: 700;
+            background-color: #ffffff;
+            letter-spacing: 0.5px;
+            padding: 5px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <header>
+            <div class="header-left">
+                <div class="header-logo">Tech Good News</div>
+                <div class="header-title">{{title}}</div>
+            </div>
+            <div class="header-meta">
+                <div>DAILY BRIEF</div>
+                <div style="margin-top: 4px; font-weight: 800; color: #212529;">{{date}}</div>
+            </div>
+        </header>
+
+        <div class="intro-section">
+            {{intro}}
+        </div>
+
+        <div class="content-section">
+            {{#stories}}
+            <div class="story-card">
+                <div class="story-title">{{rewritten_title}}</div>
+                <div class="story-body">
+                    {{content}}
+                </div>
+            </div>
+            {{/stories}}
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <div class="footer-brand">科技好消息<span>• 科普动态</span></div>
+            <div>用严谨和客观的视角，记录全球每一项对人类有益的科技发现。</div>
+        </div>
+        <div class="footer-qr-placeholder">
+            长按<br>订阅
+        </div>
+    </footer>
+
+</body>
+</html>

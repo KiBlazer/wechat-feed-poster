@@ -1,0 +1,24 @@
+[topic]
+name = "tech"            # 用于隔离去重历史文件 history_tech.json
+author = "科技好消息"
+column_title = "科技好消息"
+column_desc = "客观、直白地记录每一项对人类文明延续有益的科技发现。"
+
+[rss]
+sources = [
+    { name = "ScienceDaily", url = "https://www.sciencedaily.com/rss/all.xml" },
+    { name = "Space.com", url = "https://www.space.com/feeds/all" },
+    { name = "Hacker News", url = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=15" }
+]
+limit_per_source = 15
+select_count = 3          # 大模型需要筛选出的新闻条数
+
+[llm]
+# 模型配置，若为空，则从 .env 中读取对应的 provider, model 等
+provider = ""
+model = ""
+prompt_template_path = "templates/prompt_tech.txt"
+
+[render]
+template_name = "poster_direct.html"
+output_dir = "output"
